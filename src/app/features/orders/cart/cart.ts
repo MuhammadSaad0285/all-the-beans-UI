@@ -1,4 +1,3 @@
-// features/orders/cart/cart.component.ts
 import { Component, OnInit, DestroyRef } from '@angular/core';
 import { CartService, CartItem } from './cart.service';
 import { OrdersApiService } from '../../../core/api/orders-api';
@@ -54,12 +53,11 @@ export class CartComponent implements OnInit {
 
     this.submitting = true;
 
-    // ✅ Backend expects { items: [...] }
     const request = {
       items: this.items.map((i) => ({ beanId: i.bean.id, quantity: i.quantity })),
     };
 
-    const idempotencyKey = uuidv4(); // header value
+    const idempotencyKey = uuidv4();
 
     this.ordersService.createOrder(request, idempotencyKey).subscribe({
       next: (order) => {

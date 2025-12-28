@@ -1,4 +1,3 @@
-// features/beans/bean-detail/bean-detail.component.ts
 import { Component, OnInit } from '@angular/core';
 import { ActivatedRoute } from '@angular/router';
 import { BeansApiService } from '../../../core/api/beans-api';
@@ -29,7 +28,6 @@ export class BeanDetailComponent implements OnInit {
       next: b => this.bean = b,
       error: err => {
         console.error('Error fetching bean details:', err);
-        // Handle 404: bean not found state
       }
     });
   }

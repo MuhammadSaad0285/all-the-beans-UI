@@ -1,4 +1,3 @@
-// features/beans/beans-list/beans-list.component.ts
 import {
   ChangeDetectionStrategy,
   ChangeDetectorRef,
@@ -29,22 +28,18 @@ type SearchVals = { name: string; colour: string; country: string };
 export class BeansListComponent implements OnInit {
   beanOfDay?: BeanResponse;
 
-  // filtered list
   beans: BeanResponse[] = [];
 
-  // paged list used by UI
   pagedBeans: BeanResponse[] = [];
 
   colours: string[] = [];
   countries: string[] = [];
   searchForm: FormGroup;
 
-  // pagination state
   pageSize = 9;
   pageIndex = 0;
   totalPages = 1;
 
-  // for "1 2 3 …"
   visiblePages: Array<number | '…'> = [];
 
   constructor(
@@ -99,13 +94,10 @@ export class BeansListComponent implements OnInit {
     });
   }
 
-  // prevents DOM + image recreation
   trackByBeanId = (_: number, bean: BeanResponse) => bean.id;
 
-  // track pages list (handles '…' too)
   trackByPage = (i: number, p: number | '…') => (typeof p === 'number' ? p : `dots-${i}`);
 
-  // ---------- Pagination helpers ----------
   private computeTotalPages() {
     this.totalPages = Math.max(1, Math.ceil(this.beans.length / this.pageSize));
     if (this.pageIndex > this.totalPages - 1) this.pageIndex = this.totalPages - 1;
@@ -113,14 +105,9 @@ export class BeansListComponent implements OnInit {
 
   private applyPaging() {
     this.computeTotalPages();
-
     const start = this.pageIndex * this.pageSize;
     this.pagedBeans = this.beans.slice(start, start + this.pageSize);
-
-    // Build "1 2 3 …"
     this.visiblePages = this.buildVisiblePages(this.totalPages, this.pageIndex, 7);
-
-    // ✅ IMPORTANT for OnPush
     this.cdr.markForCheck();
   }
 
@@ -143,7 +130,6 @@ export class BeansListComponent implements OnInit {
     }
   }
 
-  // ✅ accept number | '…'
   goToPage(p: number | '…') {
     if (p === '…') return;
     if (p < 0 || p >= this.totalPages) return;
@@ -190,7 +176,6 @@ export class BeansListComponent implements OnInit {
 
     return pages;
   }
-  // --------------------------------------
 
   refreshData() {
     this.beansService.getBeanOfDay()

@@ -10,5 +10,5 @@ export const routes: Routes = [
   { path: 'beans/:id', component: BeanDetailComponent },
   { path: 'cart', component: CartComponent },
   { path: 'orders/:id', component: OrderConfirmationComponent },
-    { path: '**', redirectTo: '' } // optional catch-all
+    { path: '**', redirectTo: '' } 
 ];

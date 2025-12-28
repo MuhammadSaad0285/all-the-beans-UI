@@ -8,9 +8,9 @@ export interface OrderItemResponse {
   
   export interface OrderResponse {
     id: number;
-    createdAt: string;      // ISO string
+    createdAt: string;      
     totalCost: number;
-    currency: string;       // "GBP"
+    currency: string;      
     items: OrderItemResponse[];
   }
   

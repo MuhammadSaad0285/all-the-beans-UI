@@ -23,7 +23,6 @@ export class BeansApiService {
   constructor(private http: HttpClient, @Inject(PLATFORM_ID) platformId: Object) {
     this.isBrowser = isPlatformBrowser(platformId);
 
-    // Restore cached BOTD for today (so no refetch on refresh)
     if (this.isBrowser) {
       const raw = localStorage.getItem(this.botdStorageKey);
       if (raw) {
@@ -34,7 +33,6 @@ export class BeansApiService {
             this.beanOfDayCache$ = of(parsed.data).pipe(shareReplay(1));
           }
         } catch {
-          // ignore
         }
       }
     }
@@ -46,7 +44,6 @@ export class BeansApiService {
     const day = String(d.getDate()).padStart(2, '0');
     return `${y}-${m}-${day}`;
   }
-  // Get all beans, with in-memory cache
   getBeans(refresh = false): Observable<BeanResponse[]> {
     if (refresh || !this.beansCache$) {
       this.beansCache$ = this.http.get<BeanResponse[]>(`${this.baseUrl}/beans`)
@@ -55,7 +52,6 @@ export class BeansApiService {
     return this.beansCache$;
   }
 
-  // Search/filter beans by query params (name, colour, country)
   searchBeans(name?: string, colour?: string, country?: string): Observable<BeanResponse[]> {
     return this.getBeans().pipe(
       map(beans => {
@@ -81,26 +77,21 @@ export class BeansApiService {
     );
   }
 
-  // Get details of a single bean by ID
   getBean(id: number): Observable<BeanResponse | undefined> {
     return this.getBeans().pipe(
       map(beans => {
         const foundBean = beans.find(bean => bean.id === id);
         if (!foundBean) {
-          // If no bean is found, you might want to throw an error or handle it differently
-          // For now, we'll return undefined, which will be handled by the component's template
-          return undefined; // Or throw new Error('Bean not found');
+           return undefined;
         }
         return foundBean;
       })
     );
   }
 
-  // Get the Bean of the Day, with cache
   getBeanOfDay(): Observable<BeanOfTheDayResponse | null> {
     const key = this.todayKey();
 
-    // If already cached for today, return it
     if (this.beanOfDayCache$ && this.beanOfDayDayKey === key) {
       return this.beanOfDayCache$;
     }
@@ -118,7 +109,7 @@ export class BeansApiService {
         console.error('Failed to load Bean of the Day', err);
         return of(null);
       }),
-      shareReplay(1) // ✅ keep one cached value
+      shareReplay(1)
     );
 
     return this.beanOfDayCache$;

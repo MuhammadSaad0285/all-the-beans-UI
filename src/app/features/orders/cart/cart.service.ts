@@ -1,4 +1,3 @@
-// features/orders/cart.service.ts
 import { Injectable, Inject, PLATFORM_ID } from '@angular/core';
 import { isPlatformBrowser } from '@angular/common';
 import { BeanResponse } from '../../../shared/models/bean.model';
@@ -24,7 +23,7 @@ export class CartService {
       if (storedCart) {
         try {
           this.items = JSON.parse(storedCart);
-          this.cartSubject.next(this.items); // Emit initial items
+          this.cartSubject.next(this.items); 
         } catch (e) {
           console.error('CartService: Error parsing stored cart', e);
           this.items = [];
@@ -45,7 +44,7 @@ export class CartService {
       this.items.push({ bean, quantity });
     }
     this.saveCart();
-    this.cartSubject.next(this.items); // Emit updated items
+    this.cartSubject.next(this.items); 
   }
 
   updateQuantity(beanId: number, quantity: number) {
@@ -54,19 +53,19 @@ export class CartService {
       item.quantity = Math.max(1, quantity);
     }
     this.saveCart();
-    this.cartSubject.next(this.items); // Emit updated items
+    this.cartSubject.next(this.items); 
   }
 
   removeItem(beanId: number) {
     this.items = this.items.filter(i => i.bean.id !== beanId);
     this.saveCart();
-    this.cartSubject.next(this.items); // Emit updated items
+    this.cartSubject.next(this.items); 
   }
 
   clear() {
     this.items = [];
     this.saveCart();
-    this.cartSubject.next(this.items); // Emit updated items
+    this.cartSubject.next(this.items); 
   }
 
   private saveCart() {

@@ -1,4 +1,3 @@
-// core/interceptors/http-error.interceptor.ts
 import { Injectable } from '@angular/core';
 import {
   HttpInterceptor, HttpRequest, HttpHandler, HttpErrorResponse
@@ -22,7 +21,7 @@ export class HttpErrorInterceptor implements HttpInterceptor {
         } else if (error.status === 404) {
           message = 'Requested resource not found';
         }
-        console.error('HTTP Error:', error); // Log the full error for debugging
+        console.error('HTTP Error:', error);
         this.snackBar.open(message, 'Close', { duration: 5000 });
         return throwError(() => error);
       })

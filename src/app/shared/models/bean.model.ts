@@ -13,18 +13,17 @@ export interface BeanResponse {
   }
   
   export interface BeanOfTheDayResponse {
-    date: string;          // ISO date string (UTC)
+    date: string;          
     bean: BeanResponse;
   }
   
-  // order.model.ts
   export interface CreateOrderRequest {
     lines: Array<{ beanId: number; quantity: number }>;
   }
   
   export interface OrderResponse {
     id: number;
-    createdAtUtc: string;  // ISO datetime string
+    createdAtUtc: string;  
     lines: Array<{
       beanId: number;
       beanName: string;
