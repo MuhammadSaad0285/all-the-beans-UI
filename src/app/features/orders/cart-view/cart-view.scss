@@ -1,0 +1,295 @@
+.cart-container {
+  width: 100%;
+  max-width: 100%;   // ✅ don’t force 860 inside the dialog
+  margin: 0;         // ✅ remove centering gap inside dialog
+  box-sizing: border-box;
+
+  padding: 1.75rem;
+  background: linear-gradient(180deg, #534a4a 0%, #fbfbfb 100%);
+  border-radius: 16px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.18);
+  position: relative;
+  border: 1px solid rgba(0, 0, 0, 0.06);
+
+  // ✅ keep dialog from becoming taller than screen
+  max-height: 85vh;
+  overflow: auto;
+
+  &::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 16px;
+    pointer-events: none;
+    box-shadow: inset 0 1px 0 rgba(255, 255, 255, 0.8);
+  }
+
+  .close-button {
+    position: absolute;
+    top: 12px;
+    right: 12px;
+
+    width: 40px;
+    height: 40px;
+    border-radius: 999px;
+
+    display: grid;
+    place-items: center;
+
+    background: rgb(247, 2, 2);
+    border: 1px solid rgba(0, 0, 0, 0.06);
+    font-size: 1.1rem;
+    cursor: pointer;
+    color: #2f2f2f;
+    transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+
+    &:hover {
+      background: rgba(0, 0, 0, 0.08);
+      transform: scale(1.05);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+    }
+
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+
+  h2 {
+    text-align: center;
+    color: #1f2937;
+    margin: 0.25rem 0 1.75rem;
+    font-weight: 700;
+    letter-spacing: -0.2px;
+  }
+
+  .empty-cart-message {
+    text-align: center;
+    padding: 2.5rem 1rem;
+    color: #6b7280;
+
+    p {
+      margin: 0;
+      font-size: 1rem;
+      line-height: 1.6;
+    }
+
+    a {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 600;
+
+      &:hover {
+        text-decoration: underline;
+      }
+    }
+  }
+
+  .cart-items-list {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+
+    .cart-item {
+      display: flex;
+      gap: 1rem;
+      align-items: center;
+
+      // ✅ prevent flex children forcing dialog wider
+      min-width: 0;
+
+      background: #fff;
+      border: 1px solid rgba(0, 0, 0, 0.06);
+      border-radius: 14px;
+      padding: 1rem;
+      box-shadow: 0 10px 26px rgba(0, 0, 0, 0.06);
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+
+      &:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 14px 34px rgba(0, 0, 0, 0.09);
+      }
+
+      &-image {
+        width: 88px;
+        height: 88px;
+        object-fit: cover;
+        border-radius: 12px;
+        border: 1px solid rgba(0, 0, 0, 0.06);
+        box-shadow: 0 8px 18px rgba(0, 0, 0, 0.08);
+        flex: 0 0 auto;
+      }
+
+      &-details {
+        flex: 1;
+        min-width: 0; // ✅ allow text to shrink instead of widening dialog
+
+        h3 {
+          margin: 0 0 0.35rem;
+          color: #111827;
+          font-weight: 700;
+          font-size: 1.05rem;
+          letter-spacing: -0.2px;
+
+          // ✅ stop long names from expanding width
+          white-space: nowrap;
+          overflow: hidden;
+          text-overflow: ellipsis;
+        }
+
+        p {
+          margin: 0;
+          color: #6b7280;
+          font-size: 0.92rem;
+          line-height: 1.35;
+
+          &:nth-of-type(2) {
+            margin-top: 0.25rem;
+            color: #374151;
+            font-weight: 600;
+          }
+        }
+
+        .item-actions {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 0.75rem;
+          margin-top: 0.9rem;
+          flex-wrap: wrap;
+
+          label {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: #374151;
+            font-weight: 600;
+          }
+
+          input[type="number"] {
+            width: 76px;
+            padding: 0.45rem 0.55rem;
+            border: 1px solid rgba(0, 0, 0, 0.14);
+            border-radius: 10px;
+            text-align: center;
+            outline: none;
+            transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+            &:focus {
+              border-color: rgba(37, 99, 235, 0.55);
+              box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.15);
+            }
+          }
+
+          .remove-button {
+            background: rgba(220, 53, 69, 0.1);
+            color: #b42333;
+            border: 1px solid rgba(220, 53, 69, 0.22);
+            padding: 0.55rem 0.9rem;
+            border-radius: 12px;
+            cursor: pointer;
+            font-size: 0.92rem;
+            font-weight: 700;
+            transition: transform 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
+
+            &:hover {
+              background: rgba(220, 53, 69, 0.16);
+              box-shadow: 0 10px 22px rgba(220, 53, 69, 0.15);
+              transform: translateY(-1px);
+            }
+
+            &:active {
+              transform: translateY(0);
+            }
+          }
+        }
+      }
+    }
+  }
+
+  .cart-summary {
+    margin-top: 1.25rem;
+    padding: 1rem;
+    border-top: 1px solid rgba(0, 0, 0, 0.06);
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 1rem;
+    flex-wrap: wrap;
+
+    background: rgba(0, 0, 0, 0.02);
+    border-radius: 14px;
+
+    h3 {
+      margin: 0;
+      color: #111827;
+      font-weight: 800;
+      letter-spacing: -0.2px;
+    }
+
+    button {
+      padding: 0.75rem 1.1rem;
+      border-radius: 12px;
+      cursor: pointer;
+      font-size: 0.98rem;
+      font-weight: 700;
+      border: 1px solid transparent;
+      transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease;
+
+      &:active {
+        transform: translateY(0);
+      }
+
+      &.place-order-button {
+        background: linear-gradient(135deg, #22c55e 0%, #16a34a 100%);
+        color: white;
+        box-shadow: 0 12px 26px rgba(22, 163, 74, 0.25);
+
+        &:hover {
+          box-shadow: 0 16px 34px rgba(22, 163, 74, 0.32);
+          transform: translateY(-1px);
+        }
+      }
+
+      &.clear-cart-button {
+        background: #fff;
+        color: #374151;
+        border-color: rgba(0, 0, 0, 0.12);
+
+        &:hover {
+          box-shadow: 0 12px 26px rgba(0, 0, 0, 0.08);
+          transform: translateY(-1px);
+        }
+      }
+    }
+  }
+}
+
+/* Mobile polish */
+@media (max-width: 640px) {
+  .cart-container {
+    padding: 1.25rem;
+
+    .cart-items-list .cart-item {
+      align-items: flex-start;
+
+      &-image {
+        width: 74px;
+        height: 74px;
+      }
+
+      .item-actions {
+        justify-content: flex-start;
+      }
+    }
+
+    .cart-summary {
+      flex-direction: column;
+      align-items: stretch;
+
+      button {
+        width: 100%;
+      }
+    }
+  }
+}

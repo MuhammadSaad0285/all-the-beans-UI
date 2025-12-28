@@ -1,0 +1,19 @@
+<!-- features/beans/bean-detail/bean-detail.component.html -->
+<div *ngIf="bean as beanData; else notFound" class="bean-detail-card">
+    <img [src]="beanData.imageUrl" alt="{{ beanData.name }}">
+    <h2>{{ beanData.name }}</h2>
+    <p><strong>Colour:</strong> {{ beanData.colour }} | <strong>Country:</strong> {{ beanData.country }}</p>
+    <p>{{ beanData.description }}</p>
+    <p><strong>Price:</strong> {{ beanData.cost | currency:beanData.currency }}</p>
+  
+    <div class="add-to-cart">
+      <label>Quantity:
+        <input type="number" [(ngModel)]="quantity" min="1">
+      </label>
+      <button (click)="addToCart()">Add to Cart</button>
+    </div>
+  </div>
+  <ng-template #notFound>
+    <p class="not-found-message">Bean not found.</p>
+  </ng-template>
+  

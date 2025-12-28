@@ -1,0 +1,32 @@
+<div class="cart-container">
+  <button class="close-button" (click)="closeDialog()">X</button>
+  <h2>Your Shopping Cart</h2>
+
+  <div *ngIf="cartItems.length === 0" class="empty-cart-message">
+    <p>Your cart is empty. <a routerLink="/beans">Start shopping!</a></p>
+  </div>
+
+  <div *ngIf="cartItems.length > 0" class="cart-items-list">
+    <div *ngFor="let item of cartItems" class="cart-item">
+      <img [src]="item.bean.imageUrl" alt="{{ item.bean.name }}" class="cart-item-image">
+      <div class="cart-item-details">
+        <h3>{{ item.bean.name }}</h3>
+        <p>{{ item.bean.colour }} | {{ item.bean.country }}</p>
+        <p>Price: {{ item.bean.cost | currency:item.bean.currency }}</p>
+        <div class="item-actions">
+          <label>Quantity:
+            <input type="number" [value]="item.quantity" min="1" (change)="updateQuantity(item, $event)">
+          </label>
+          <button (click)="removeItem(item.bean.id)" class="remove-button">Remove</button>
+        </div>
+      </div>
+    </div>
+
+    <div class="cart-summary">
+      <h3>Total: {{ total | currency:cartCurrency }}</h3>
+      <button (click)="placeOrder()" class="place-order-button">Place Order</button>
+      <button (click)="clearCart()" class="clear-cart-button">Clear Cart</button>
+    </div>
+  </div>
+</div>
+

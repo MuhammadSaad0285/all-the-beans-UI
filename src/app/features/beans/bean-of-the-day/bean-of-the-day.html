@@ -1,0 +1,19 @@
+<section class="botd" *ngIf="bean$ | async as bean">
+    <div class="botd-card" *ngIf="bean">
+      <div class="botd-head">
+        <h3>Bean of the Day</h3>
+      </div>
+  
+      <a class="botd-body" [routerLink]="['/beans', bean.id]">
+        <img [src]="bean.imageUrl" [alt]="bean.name" class="botd-img" />
+        <div class="botd-info">
+          <h4>{{ bean.name }}</h4>
+          <p class="meta">{{ bean.colour }} • {{ bean.country }}</p>
+          <p class="desc">{{ bean.description }}</p>
+          <p class="price">{{ bean.cost | currency: bean.currency }}</p>
+          <span class="cta">Click for more info →</span>
+        </div>
+      </a>
+    </div>
+  </section>
+  

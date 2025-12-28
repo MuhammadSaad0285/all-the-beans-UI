@@ -1,0 +1,177 @@
+/* beans-list.component.scss */
+
+:host {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px;
+  gap: 20px; /* Spacing between main sections */
+  width: 100%;
+  max-width: 1400px; /* Increased max width for the whole content */
+}
+
+.bean-of-day-card {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+  padding: 20px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+  background-color: #fff;
+  width: 100%;
+  max-width: 400px; /* Max width for the bean of day card */
+  cursor: pointer;
+
+  img {
+    width: 200px; /* Larger image for bean of the day */
+    height: 200px;
+    border-radius: 50%; /* Circular image */
+    margin-bottom: 15px;
+  }
+
+  h2 {
+    font-size: 1.8em;
+    margin-bottom: 5px;
+  }
+
+  p {
+    font-size: 1.1em;
+    color: #555;
+  }
+}
+
+.search-panel {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  margin-bottom: 20px;
+  justify-content: center;
+  width: 100%;
+  max-width: 800px;
+
+  /* little card feel */
+  padding: 12px;
+  border-radius: 16px;
+  background: #fff;
+  border: 1px solid #eee;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.06);
+
+  input,
+  select {
+    flex: 1;
+    min-width: 170px;
+    height: 42px;
+
+    border-radius: 999px; /* ✅ fully rounded */
+    border: 1px solid #e5e7eb;
+    background: #fafafa;
+
+    padding: 0 14px;
+    font-size: 0.95rem;
+    outline: none;
+
+    transition: border-color 160ms ease, box-shadow 160ms ease, background 160ms ease;
+  }
+
+  input::placeholder {
+    color: #9ca3af;
+  }
+
+  input:focus,
+  select:focus {
+    background: #fff;
+    border-color: rgba(59, 130, 246, 0.55);
+    box-shadow: 0 0 0 4px rgba(59, 130, 246, 0.14);
+  }
+
+  select {
+    appearance: none;
+    padding-right: 42px;
+
+    /* ✅ simple dropdown arrow */
+    background-image:
+      linear-gradient(45deg, transparent 50%, #6b7280 50%),
+      linear-gradient(135deg, #6b7280 50%, transparent 50%);
+    background-position:
+      calc(100% - 18px) 18px,
+      calc(100% - 12px) 18px;
+    background-size: 6px 6px, 6px 6px;
+    background-repeat: no-repeat;
+  }
+}
+
+
+.beans-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); /* Default 2 columns, auto-fill for flexibility */
+  gap: 20px;
+  width: 100%;
+
+  @media (min-width: 992px) {
+    grid-template-columns: repeat(3, 1fr); /* 3 columns for larger screens */
+  }
+}
+
+.bean-card {
+  border: 1px solid #eee;
+  border-radius: 8px;
+  overflow: hidden;
+  box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  transition: transform 0.2s ease-in-out;
+
+  &:hover {
+    transform: translateY(-5px);
+  }
+
+  img {
+    width: 100%; /* Images fill the card width */
+    height: 180px; /* Fixed height for consistency in grid */
+    object-fit: cover;
+    border-bottom: 1px solid #eee;
+  }
+
+  .bean-info {
+    padding: 15px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    flex-grow: 1;
+
+    h3 {
+      font-size: 1.3em;
+      margin-bottom: 8px;
+    }
+
+    p {
+      font-size: 0.95em;
+      color: #666;
+      margin-bottom: 8px;
+    }
+
+    button {
+      align-self: flex-start; /* Align button to the start */
+      margin-top: 10px;
+      padding: 8px 12px;
+      font-size: 0.9em;
+    }
+  }
+  .bean-card img {
+    width: 100%;
+    height: 180px;       // keep it stable (no layout jumping)
+    object-fit: cover;
+    display: block;
+    border-radius: 12px;
+  }
+  
+  /* Improves scroll performance for long lists */
+  .bean-card {
+    content-visibility: auto;
+    contain-intrinsic-size: 320px 360px;
+  }
+  
+} /* End of beans-list.component.scss */

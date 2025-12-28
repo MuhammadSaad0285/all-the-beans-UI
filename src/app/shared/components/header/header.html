@@ -1,0 +1,26 @@
+<header class="app-header">
+  <nav class="nav">
+    <a routerLink="/" class="logo" aria-label="All The Beans - Home">
+      <span class="logo-mark" aria-hidden="true">☕</span>
+      <span class="logo-text">All The Beans</span>
+    </a>
+
+    <div class="actions">
+      <button type="button" class="icon-btn" (click)="openCart()" aria-label="Open cart">
+        <!-- Crisp SVG icon (no blurry PNG, no invert filter) -->
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true">
+          <path
+            d="M6.5 6h14l-1.5 8.5a2 2 0 0 1-2 1.7H9a2 2 0 0 1-2-1.6L5.2 3.8A1 1 0 0 0 4.2 3H2"
+            fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"
+          />
+          <circle cx="9.5" cy="20" r="1.2" />
+          <circle cx="17.5" cy="20" r="1.2" />
+        </svg>
+
+        <ng-container *ngIf="cartItemCount$ | async as count">
+          <span class="badge" *ngIf="count > 0">{{ count }}</span>
+        </ng-container>
+      </button>
+    </div>
+  </nav>
+</header>

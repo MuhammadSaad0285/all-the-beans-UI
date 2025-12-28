@@ -1,0 +1,47 @@
+<div class="order-container" *ngIf="order$ | async as order; else notFound">
+  <button class="close-button" type="button" (click)="goHome()" aria-label="Close">✕</button>
+
+  <h2>Order #{{ order.id }} Confirmed</h2>
+  <p class="meta">Created at: <span>{{ order.createdAt | date:'medium' }}</span></p>
+
+  <div class="table-wrap">
+    <table class="order-table">
+      <thead>
+        <tr>
+          <th>Bean</th>
+          <th class="num">Qty</th>
+          <th class="num">Unit Price</th>
+          <th class="num">Line Total</th>
+        </tr>
+      </thead>
+
+      <tbody>
+        <tr *ngFor="let line of order.items">
+          <td class="bean">{{ line.beanName }}</td>
+          <td class="num">{{ line.quantity }}</td>
+          <td class="num">{{ line.unitCost | currency:order.currency }}</td>
+          <td class="num strong">{{ line.lineCost | currency:order.currency }}</td>
+        </tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="order-summary">
+    <h3>Total: {{ order.totalCost | currency:order.currency }}</h3>
+  </div>
+</div>
+
+<ng-template #notFound>
+  <div class="order-container">
+    <button class="close-button" type="button" (click)="goHome()" aria-label="Close">✕</button>
+    <h2>Order not found</h2>
+    <p class="meta">The order may have expired or the link is invalid.</p>
+
+    <div class="order-summary">
+      <h3>—</h3>
+      <div class="actions">
+        <button class="place-order-button" type="button" (click)="goHome()">Go Home</button>
+      </div>
+    </div>
+  </div>
+</ng-template>

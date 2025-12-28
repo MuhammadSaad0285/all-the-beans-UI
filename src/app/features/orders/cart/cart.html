@@ -1,0 +1,27 @@
+<!-- features/orders/cart/cart.component.html -->
+<h2>Your Cart</h2>
+<table *ngIf="items.length > 0; else emptyCart">
+  <thead><tr>
+    <th>Bean</th><th>Qty</th><th>Unit Price</th><th>Line Total</th><th></th>
+  </tr></thead>
+  <tbody>
+    <tr *ngFor="let item of items">
+      <td>{{ item.bean.name }}</td>
+      <td>
+        <input type="number" [value]="item.quantity" min="1"
+               (change)="update(item.bean.id, $event.target.valueAsNumber)">
+      </td>
+      <td>{{ item.bean.cost | currency:item.bean.currency }}</td>
+      <td>{{ (item.bean.cost * item.quantity) | currency:item.bean.currency }}</td>
+      <td><button (click)="remove(item.bean.id)">Remove</button></td>
+    </tr>
+  </tbody>
+</table>
+<ng-template #emptyCart>
+  <p>Your cart is empty.</p>
+</ng-template>
+
+<div class="cart-summary" *ngIf="items.length > 0">
+  <p><strong>Total:</strong> {{ total | currency:'USD' }}</p>
+  <button (click)="checkout()" [disabled]="submitting">Checkout</button>
+</div>

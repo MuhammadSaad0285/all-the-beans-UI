@@ -1,0 +1,134 @@
+.app-header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  backdrop-filter: blur(10px);
+  margin-bottom: 10px;
+  background: rgba(20, 24, 31, 0.85);
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.25);
+}
+
+.nav {
+  height: 64px;
+  max-width: 97%;
+  margin: 0 auto;
+  padding: 0 1rem;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+
+  .logo-mark {
+    font-size: 1.2rem;
+    line-height: 1;
+    filter: drop-shadow(0 4px 10px rgba(0, 0, 0, 0.35));
+  }
+
+  .logo-text {
+    color: #eaf6ff;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    font-size: 1.2rem;
+  }
+
+  &:hover .logo-text {
+    color: #61dafb;
+  }
+
+  &:focus-visible {
+    outline: 2px solid rgba(97, 218, 251, 0.8);
+    outline-offset: 6px;
+    border-radius: 12px;
+  }
+}
+
+.actions {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+
+.icon-btn {
+  position: relative;
+  width: 44px;
+  height: 44px;
+  border-radius: 999px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  background: rgba(255, 255, 255, 0.06);
+  border: 1px solid rgba(255, 255, 255, 0.10);
+  cursor: pointer;
+  transition: transform 160ms ease, background 160ms ease, border-color 160ms ease;
+
+  .icon {
+    width: 22px;
+    height: 22px;
+    color: #eaf6ff;
+  }
+
+  &:hover {
+    background: rgba(97, 218, 251, 0.14);
+    border-color: rgba(97, 218, 251, 0.35);
+    transform: translateY(-1px);
+  }
+
+  &:active {
+    transform: translateY(0);
+  }
+
+  &:focus-visible {
+    outline: 2px solid rgba(97, 218, 251, 0.8);
+    outline-offset: 3px;
+  }
+}
+
+.badge {
+  position: absolute;
+  top: -6px;
+  right: -6px;
+
+  min-width: 20px;
+  height: 20px;
+  padding: 0 6px;
+
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+
+  font-size: 12px;
+  font-weight: 800;
+  color: white;
+
+  background: #dc3545;
+  border: 2px solid rgba(20, 24, 31, 0.9);
+  border-radius: 999px;
+
+  box-shadow: 0 8px 18px rgba(220, 53, 69, 0.35);
+}
+
+@media (max-width: 600px) {
+  .nav {
+    height: 58px;
+    padding: 0 0.75rem;
+  }
+
+  .logo .logo-text {
+    font-size: 1.05rem;
+  }
+
+  .icon-btn {
+    width: 42px;
+    height: 42px;
+  }
+}

@@ -1,0 +1,133 @@
+/* Bean of the Day */
+.botd {
+    margin: 16px 0 20px;
+  }
+  
+  .botd-card {
+    border: 1px solid #e6e6e6;
+    background: #fff;
+    border-radius: 16px;
+    padding: 14px;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.06);
+  }
+  
+  .botd-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 12px;
+  
+    h3 {
+      margin: 0;
+      font-size: 1.1rem;
+      font-weight: 700;
+      letter-spacing: 0.2px;
+    }
+  }
+  
+  .btn {
+    border: 1px solid #d7d7d7;
+    background: #f7f7f7;
+    padding: 8px 12px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: transform 120ms ease, background 120ms ease, border-color 120ms ease;
+  
+    &:hover {
+      background: #efefef;
+      border-color: #cfcfcf;
+    }
+  
+    &:active {
+      transform: scale(0.98);
+    }
+  }
+  
+  /* Make the whole body clickable */
+  .botd-body {
+    display: grid;
+    grid-template-columns: 160px 1fr;
+    gap: 14px;
+    text-decoration: none;
+    color: inherit;
+    border-radius: 14px;
+    padding: 10px;
+    transition: transform 160ms ease, box-shadow 160ms ease, background 160ms ease;
+  
+    &:hover {
+      background: #fafafa;
+      transform: translateY(-1px);
+      box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+    }
+  
+    &:focus-visible {
+      outline: 3px solid rgba(0, 0, 0, 0.25);
+      outline-offset: 3px;
+    }
+  }
+  
+  .botd-img {
+    width: 100%;
+    height: 140px;
+    object-fit: cover;
+    border-radius: 12px;
+    border: 1px solid #ededed;
+  }
+  
+  .botd-info {
+    min-width: 0; /* allow text truncation on small screens */
+  }
+  
+  .botd-info h4 {
+    margin: 0 0 6px;
+    font-size: 1.2rem;
+    font-weight: 800;
+  }
+  
+  .meta {
+    margin: 0 0 10px;
+    color: #555;
+    font-size: 0.95rem;
+  }
+  
+  .desc {
+    margin: 0 0 12px;
+    color: #333;
+    line-height: 1.4;
+  
+    /* keep it neat */
+    display: -webkit-box;
+    -webkit-line-clamp: 3;
+    -webkit-box-orient: vertical;
+    overflow: hidden;
+  }
+  
+  .price {
+    margin: 0 0 8px;
+    font-weight: 800;
+    font-size: 1.05rem;
+  }
+  
+  .cta {
+    display: inline-block;
+    font-weight: 700;
+    opacity: 0.9;
+  }
+  
+  /* Responsive */
+  @media (max-width: 700px) {
+    .botd-body {
+      grid-template-columns: 1fr;
+    }
+  
+    .botd-img {
+      height: 180px;
+    }
+  
+    .botd-card {
+      padding: 12px;
+    }
+  }
+  

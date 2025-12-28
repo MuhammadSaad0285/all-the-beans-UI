@@ -1,0 +1,60 @@
+<!-- features/beans/beans-list/beans-list.component.html -->
+<app-bean-of-the-day></app-bean-of-the-day>
+
+<form [formGroup]="searchForm" class="search-panel" autocomplete="off">
+  <input formControlName="name" placeholder="Name" />
+
+  <select formControlName="colour">
+    <option value="">All Colours</option>
+    <option *ngFor="let col of colours" [value]="col">{{ col }}</option>
+  </select>
+
+  <select formControlName="country">
+    <option value="">All Countries</option>
+    <option *ngFor="let c of countries" [value]="c">{{ c }}</option>
+  </select>
+</form>
+
+<div class="beans-grid">
+  <div class="bean-card" *ngFor="let bean of pagedBeans; trackBy: trackByBeanId; let i = index">
+    <img
+    [src]="bean.imageUrl"
+    [alt]="bean.name"
+    [attr.loading]="(pageIndex === 0 && i < 6) ? 'eager' : 'lazy'"
+    [attr.fetchpriority]="(pageIndex === 0 && i < 2) ? 'high' : 'auto'"
+    decoding="async"
+    width="320"
+    height="220"
+  />
+
+    <div class="bean-info">
+      <h3>{{ bean.name }}</h3>
+      <p>{{ bean.colour }} – {{ bean.country }}</p>
+      <p>{{ bean.cost | currency: bean.currency }}</p>
+      <button type="button" (click)="viewBeanDetail(bean)">View Details</button>
+    </div>
+  </div>
+</div>
+
+<!-- Pagination Controls -->
+<div class="pager" *ngIf="totalPages > 1">
+  <button class="nav" type="button" (click)="prevPage()" [disabled]="pageIndex === 0">‹</button>
+
+  <ng-container *ngFor="let p of visiblePages; trackBy: trackByPage">
+    <button
+      *ngIf="p !== '…'; else dotsTpl"
+      class="page"
+      type="button"
+      [class.active]="p === pageIndex"
+      (click)="goToPage(p)"
+    >
+      {{ p + 1 }}
+    </button>
+
+    <ng-template #dotsTpl>
+      <span class="dots">…</span>
+    </ng-template>
+  </ng-container>
+
+  <button class="nav" type="button" (click)="nextPage()" [disabled]="pageIndex + 1 >= totalPages">›</button>
+</div>
